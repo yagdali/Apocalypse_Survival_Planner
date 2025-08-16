@@ -1,0 +1,81 @@
+﻿@page
+@model LoginWithRecoveryCodeModel
+@{
+    ViewData["Title"] = "Recovery code verification";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+<p>
+    You have requested to log in with a recovery code. This login will not be remembered until you provide
+    an authenticator app code at log in or disable 2FA and log in again.
+</p>
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="RecoveryCode" />
+                <label asp-for="Input.RecoveryCode" class="form-label"></label>
+                <span asp-validation-for="Input.RecoveryCode" class="text-danger"></span>
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Apocalypse-themed background */
+        body {
+            background: url('https://wallpapercave.com/wp/wp7643331.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #f2f2f2;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .container, .form-control {
+            background-color: rgba(10, 10, 10, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        h1, h3 {
+            color: #ff3c00;
+            text-shadow: 3px 3px 6px #000;
+        }
+
+        .btn-primary {
+            background-color: #a83232;
+            border-color: #751f1f;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 0 10px #751f1f;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background-color: #751f1f;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .form-label, .form-control {
+            color: #fff;
+        }
+
+        .text-danger {
+            color: #ff6b6b !important;
+        }
+
+        /* Additional vibe */
+        .row {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
